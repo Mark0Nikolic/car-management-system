@@ -1,0 +1,9 @@
+# Verified against Python 3.14.5. Lower bounds rather than exact pins so a
+# machine on an older Python (3.10+) can still resolve wheels for everything.
+Flask>=3.1
+Flask-SQLAlchemy>=3.1
+Flask-Migrate>=4.1
+flasgger>=0.9.7
+PyMySQL>=1.1
+cryptography>=42.0
+python-dotenv>=1.0

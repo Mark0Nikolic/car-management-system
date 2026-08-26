@@ -1,0 +1,631 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "AutoCare API",
+    "version": "1.0"
+  },
+  "basePath": "/",
+  "paths": {
+    "/api/auth/register": {
+      "post": {
+        "summary": "Auth — Register",
+        "tags": [
+          "auth"
+        ],
+        "description": "Public registration. Always creates a Customer account -- any 'role'",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/auth/staff": {
+      "post": {
+        "summary": "Auth — Create Staff",
+        "tags": [
+          "auth"
+        ],
+        "description": "Admin/Super Admin only: create Mechanic/Detailer/Admin/Super Admin accounts.",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      },
+      "get": {
+        "summary": "Auth — List Staff",
+        "tags": [
+          "auth"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/auth/staff/{user_id}": {
+      "patch": {
+        "summary": "Auth — Update Staff",
+        "tags": [
+          "auth"
+        ],
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "type": "integer",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Auth — Delete Staff",
+        "tags": [
+          "auth"
+        ],
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "type": "integer",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "summary": "Auth — Login",
+        "tags": [
+          "auth"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/auth/logout": {
+      "post": {
+        "summary": "Auth — Logout",
+        "tags": [
+          "auth"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/auth/me": {
+      "get": {
+        "summary": "Auth — Me",
+        "tags": [
+          "auth"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/profile": {
+      "get": {
+        "summary": "Profile — Get Profile",
+        "tags": [
+          "profile"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      },
+      "patch": {
+        "summary": "Profile — Update Profile",
+        "tags": [
+          "profile"
+        ],
+        "description": "Edit first/last name. Email and role are intentionally not editable here.",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/profile/password": {
+      "post": {
+        "summary": "Profile — Change Password",
+        "tags": [
+          "profile"
+        ],
+        "description": "Reset password. Requires the current password to prevent hijacking an",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/profile/avatar": {
+      "post": {
+        "summary": "Profile — Upload Avatar",
+        "tags": [
+          "profile"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/manufacturers": {
+      "get": {
+        "summary": "Lookups — List Manufacturers",
+        "tags": [
+          "manufacturers"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      },
+      "post": {
+        "summary": "Lookups — Create Manufacturer",
+        "tags": [
+          "manufacturers"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/manufacturers/{item_id}": {
+      "delete": {
+        "summary": "Lookups — Delete Manufacturer",
+        "tags": [
+          "manufacturers"
+        ],
+        "parameters": [
+          {
+            "name": "item_id",
+            "in": "path",
+            "type": "integer",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/fuel-types": {
+      "get": {
+        "summary": "Lookups — List Fuel Types",
+        "tags": [
+          "fuel-types"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      },
+      "post": {
+        "summary": "Lookups — Create Fuel Type",
+        "tags": [
+          "fuel-types"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/fuel-types/{item_id}": {
+      "delete": {
+        "summary": "Lookups — Delete Fuel Type",
+        "tags": [
+          "fuel-types"
+        ],
+        "parameters": [
+          {
+            "name": "item_id",
+            "in": "path",
+            "type": "integer",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/vehicles": {
+      "get": {
+        "summary": "Vehicles — List Vehicles",
+        "tags": [
+          "vehicles"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      },
+      "post": {
+        "summary": "Vehicles — Create Vehicle",
+        "tags": [
+          "vehicles"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/vehicles/{vehicle_id}": {
+      "patch": {
+        "summary": "Vehicles — Update Vehicle",
+        "tags": [
+          "vehicles"
+        ],
+        "parameters": [
+          {
+            "name": "vehicle_id",
+            "in": "path",
+            "type": "integer",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Vehicles — Delete Vehicle",
+        "tags": [
+          "vehicles"
+        ],
+        "parameters": [
+          {
+            "name": "vehicle_id",
+            "in": "path",
+            "type": "integer",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/vehicles/{vehicle_id}/image": {
+      "post": {
+        "summary": "Vehicles — Upload Vehicle Image",
+        "tags": [
+          "vehicles"
+        ],
+        "parameters": [
+          {
+            "name": "vehicle_id",
+            "in": "path",
+            "type": "integer",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/vehicles/{vehicle_id}/history": {
+      "get": {
+        "summary": "Vehicles — Vehicle History",
+        "tags": [
+          "vehicles"
+        ],
+        "parameters": [
+          {
+            "name": "vehicle_id",
+            "in": "path",
+            "type": "integer",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/tickets": {
+      "get": {
+        "summary": "Tickets — List Tickets",
+        "tags": [
+          "tickets"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      },
+      "post": {
+        "summary": "Tickets — Create Ticket",
+        "tags": [
+          "tickets"
+        ],
+        "description": "Section 3, Step 1 (Intake).",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/tickets/staff": {
+      "get": {
+        "summary": "Tickets — List Staff",
+        "tags": [
+          "tickets"
+        ],
+        "description": "Mechanic/Detailer roster for populating dispatch-board assignment dropdowns.",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/tickets/{ticket_id}": {
+      "get": {
+        "summary": "Tickets — Get Ticket",
+        "tags": [
+          "tickets"
+        ],
+        "parameters": [
+          {
+            "name": "ticket_id",
+            "in": "path",
+            "type": "integer",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/tickets/{ticket_id}/assign": {
+      "patch": {
+        "summary": "Tickets — Assign Ticket",
+        "tags": [
+          "tickets"
+        ],
+        "description": "Section 3, Step 2 (Dispatch). Accepts mechanic_id and/or detailer_id.",
+        "parameters": [
+          {
+            "name": "ticket_id",
+            "in": "path",
+            "type": "integer",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/tickets/{ticket_id}/mechanical": {
+      "patch": {
+        "summary": "Tickets — Update Mechanical",
+        "tags": [
+          "tickets"
+        ],
+        "description": "Section 3, Step 3. Mechanic updates status/location and optionally logs work.",
+        "parameters": [
+          {
+            "name": "ticket_id",
+            "in": "path",
+            "type": "integer",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/tickets/{ticket_id}/cleaning": {
+      "patch": {
+        "summary": "Tickets — Update Cleaning",
+        "tags": [
+          "tickets"
+        ],
+        "description": "Section 3, Step 4. Detailer updates status/location and optionally logs work.",
+        "parameters": [
+          {
+            "name": "ticket_id",
+            "in": "path",
+            "type": "integer",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/tickets/{ticket_id}/close": {
+      "post": {
+        "summary": "Tickets — Close Ticket",
+        "tags": [
+          "tickets"
+        ],
+        "description": "Section 3, Step 5 (Resolution).",
+        "parameters": [
+          {
+            "name": "ticket_id",
+            "in": "path",
+            "type": "integer",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/tickets/{ticket_id}/clock-in": {
+      "post": {
+        "summary": "Tickets — Clock In",
+        "tags": [
+          "tickets"
+        ],
+        "parameters": [
+          {
+            "name": "ticket_id",
+            "in": "path",
+            "type": "integer",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/tickets/my-stats": {
+      "get": {
+        "summary": "Tickets — My Stats",
+        "tags": [
+          "tickets"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/tickets/recent-activity": {
+      "get": {
+        "summary": "Tickets — Recent Activity",
+        "tags": [
+          "tickets"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/tickets/{ticket_id}/clock-out": {
+      "post": {
+        "summary": "Tickets — Clock Out",
+        "tags": [
+          "tickets"
+        ],
+        "parameters": [
+          {
+            "name": "ticket_id",
+            "in": "path",
+            "type": "integer",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/notifications": {
+      "get": {
+        "summary": "Notifications — List Notifications",
+        "tags": [
+          "notifications"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/notifications/read": {
+      "post": {
+        "summary": "Notifications — Mark All Read",
+        "tags": [
+          "notifications"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/notifications/unread-count": {
+      "get": {
+        "summary": "Notifications — Unread Count",
+        "tags": [
+          "notifications"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    }
+  }
+}

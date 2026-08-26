@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Sign In · AutoCare{% endblock %}
+{% block content %}
+<div class="auth-page" style="--auth-bg:url('{{ url_for('static', filename='img/car-moving.jpg') }}')">
+  <div class="auth-form-side">
+    <div class="card auth-card">
+      <h1>Welcome!</h1>
+      <p class="subtitle">Sign in to manage your vehicles and service tickets.</p>
+
+      {% if registered %}
+      <div class="alert alert-success">Account created. Please sign in.</div>
+      {% endif %}
+
+      <div id="error-box" class="alert alert-error" hidden></div>
+
+      <form id="login-form" novalidate>
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required autocomplete="email">
+
+        <label for="password">Password</label>
+        <div class="password-field">
+          <input type="password" id="password" name="password" required autocomplete="current-password">
+          <button type="button" class="password-toggle" data-target="password" aria-label="Show password"></button>
+        </div>
+
+        <button type="submit">Sign In</button>
+      </form>
+
+      <p class="switch">No account? <a href="{{ url_for('views.register_page') }}">Register</a></p>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/api.js') }}"></script>
+<script src="{{ url_for('static', filename='js/login.js') }}"></script>
+{% endblock %}

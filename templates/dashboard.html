@@ -1,0 +1,50 @@
+{% extends "app_base.html" %}
+{% block title %}Dashboard · AutoCare{% endblock %}
+{% block app_content %}
+<div class="panel" style="text-align:center">
+  <h1>Welcome, <span id="user-name">…</span></h1>
+  <p class="muted">Use the sidebar to manage vehicles, submit service tickets, or work the dispatch board.</p>
+</div>
+
+<div class="stat-grid" id="stat-grid"></div>
+
+<div id="my-stats-section" hidden>
+  <h2 class="section-heading">My Stats</h2>
+  <div class="stat-grid" id="my-stats-grid"></div>
+</div>
+
+<div class="panel" id="recent-activity-section" hidden>
+  <h2>Recent Activity</h2>
+  <div id="activity-feed"></div>
+  <p class="muted" id="no-activity" hidden>No recent activity to show.</p>
+</div>
+
+<div class="panel" id="staff-section" hidden>
+  <h2>Create Staff Account</h2>
+  <p class="muted">Visible to Admin and Super Admin only. An Admin may create Mechanic/Detailer accounts; a Super Admin may create any role.</p>
+  <div id="staff-message" class="alert" hidden></div>
+  <form id="staff-form" class="inline-form" novalidate>
+    <div class="form-row">
+      <div>
+        <label for="staff-email">Email</label>
+        <input type="email" id="staff-email" required>
+      </div>
+      <div>
+        <label for="staff-password">Temporary Password</label>
+        <input type="password" id="staff-password" required minlength="8">
+      </div>
+      <div>
+        <label for="staff-role">Role</label>
+        <select id="staff-role"></select>
+      </div>
+    </div>
+    <button type="submit" class="staff-create-btn">Create Account</button>
+  </form>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/api.js') }}"></script>
+<script src="{{ url_for('static', filename='js/dom.js') }}"></script>
+<script src="{{ url_for('static', filename='js/nav.js') }}"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}
